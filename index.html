@@ -460,7 +460,7 @@ load('wurd.html','wordle-words').then(function(w){words.wu=w;renderYest();});
     if(localStorage.getItem('gws-notice-seillean')==='1')return;
   }catch(e){}
   function gd(){try{var r=localStorage.getItem('sf-ui-lang');return !!(r&&r.indexOf('gd')>=0);}catch(e){return false;}}
-  var T={en:{h:'Seillean is fixed!',p:'The Seillean word game is working again. Thanks for your patience.',b:'Play now',x:'Close'},gd:{h:'Tha Seillean ceart a-rithist!',p:'Tha an geama Seillean ag obair a-rithist. Tapadh leibh airson ur foighidinn.',b:'Cluich a-nis',x:'Dùin'}};
+  var T={en:{h:'Seillean is fixed!',p:'The Seillean word game is working again. Please use the Feedback tab to report any issues or request new features.',b:'Play now',x:'Close'},gd:{h:'Tha Seillean ceart a-rithist!',p:'Tha an geama Seillean ag obair a-rithist. Cleachd an taba Fios-air-ais gus duilgheadas sam bith innse no feart ùr iarraidh.',b:'Cluich a-nis',x:'Dùin'}};
   var L=gd()?T.gd:T.en;
   var d=document.createElement('div');d.id='gws-notice';d.setAttribute('role','status');
   d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10001;width:min(440px,calc(100vw - 24px));background:#fff;color:#2b2320;border:2px solid #5b2a86;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;display:flex;gap:12px;align-items:center';
