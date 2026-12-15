@@ -452,4 +452,24 @@ load('wurd.html','wordle-words').then(function(w){words.wu=w;renderYest();});
 <script src="shared-quick-settings.js"></script>
 
 
+<!-- Temporary notice: Seillean fixed (hides itself after 29 Dec 2026) -->
+<script>
+(function(){
+  try{
+    if(new Date()>new Date('2026-12-29T23:59:59'))return;
+    if(localStorage.getItem('gws-notice-seillean')==='1')return;
+  }catch(e){}
+  function gd(){try{var r=localStorage.getItem('sf-ui-lang');return !!(r&&r.indexOf('gd')>=0);}catch(e){return false;}}
+  var T={en:{h:'Seillean is fixed!',p:'The Seillean word game is working again. Thanks for your patience.',b:'Play now',x:'Close'},gd:{h:'Tha Seillean ceart a-rithist!',p:'Tha an geama Seillean ag obair a-rithist. Tapadh leibh airson ur foighidinn.',b:'Cluich a-nis',x:'Dùin'}};
+  var L=gd()?T.gd:T.en;
+  var d=document.createElement('div');d.id='gws-notice';d.setAttribute('role','status');
+  d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10001;width:min(440px,calc(100vw - 24px));background:#fff;color:#2b2320;border:2px solid #5b2a86;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;display:flex;gap:12px;align-items:center';
+  d.innerHTML='<div style="font-size:1.6rem;line-height:1">⬡</div><div style="flex:1"><b style="display:block;font-size:1rem"></b><span style="font-size:.88rem;opacity:.8"></span></div><a href="seillean.html" style="background:#5b2a86;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;white-space:nowrap"></a><button type="button" style="border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:inherit;padding:0 2px">×</button>';
+  d.querySelector('b').textContent=L.h;d.querySelector('span').textContent=L.p;d.querySelector('a').textContent=L.b;d.querySelector('button').setAttribute('aria-label',L.x);
+  function close(){try{localStorage.setItem('gws-notice-seillean','1');}catch(e){}d.remove();}
+  d.querySelector('button').onclick=close;d.querySelector('a').addEventListener('click',close);
+  if(document.documentElement.getAttribute('data-gws-theme')==='dark'){d.style.background='#27242c';d.style.color='#f3eee6';d.style.borderColor='#b48ad6';}
+  document.body.appendChild(d);
+})();
+</script>
 </body></html>
